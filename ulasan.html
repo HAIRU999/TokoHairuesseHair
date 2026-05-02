@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulasan — hairuesse hair 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFFDE7;--blush:#FFF9C4;--yellow:#FFD600;
+  --amber:#F9A825;--gold:#FF8F00;--brown:#5D4037;
+  --warm:#FFF8E1;--shadow:0 8px 32px rgba(249,168,37,.18);--r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--brown);overflow-x:hidden;background:#FFFDE7}
+ 
+.pooh-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);}
+.pooh-bg::after{content:'';position:absolute;inset:0;background:rgba(255,253,231,.80);z-index:1;}
+.pooh-cell{display:flex;align-items:center;justify-content:center;font-size:clamp(2.4rem,3.5vw,3.6rem);opacity:.28;filter:sepia(.25) saturate(1.4);animation:poohBob 6s ease-in-out infinite;}
+.pooh-cell:nth-child(2n){animation-delay:1.8s}.pooh-cell:nth-child(3n){animation-delay:3.5s}.pooh-cell:nth-child(5n){animation-delay:.8s}
+@keyframes poohBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(4deg)}}
+.flower-bg{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flower-bg span{position:absolute;font-size:1.1rem;opacity:.2;animation:floatF linear infinite;}
+@keyframes floatF{0%{transform:translateY(110vh) rotate(0);opacity:0}10%{opacity:.2}90%{opacity:.2}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+ 
+/* ── NAVBAR ── */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(255,253,231,.94);backdrop-filter:blur(18px);border-bottom:2.5px solid var(--blush);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;box-shadow:0 2px 20px rgba(249,168,37,.13);}
+.nav-logo{font-family:'Pacifico',cursive;font-size:1.5rem;color:var(--amber);letter-spacing:1px;text-shadow:1px 2px 0 rgba(255,214,0,.45);text-decoration:none;}
+.nav-links{list-style:none;display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--brown);font-weight:700;font-size:.84rem;padding:7px 13px;border-radius:50px;transition:all .2s;}
+.nav-links a:hover,.nav-links a.active{background:var(--blush);color:var(--gold)}
+.nav-links a.nav-produk{background:var(--amber);color:#fff;box-shadow:0 3px 12px rgba(249,168,37,.35);}
+.nav-links a.nav-produk:hover{background:var(--brown)}
+ 
+/* ── PAGE HEADER ── */
+.page-header{min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 50px;position:relative;z-index:2;background:linear-gradient(180deg,rgba(255,214,0,.12) 0%,transparent 100%);}
+.breadcrumb{font-size:.78rem;color:#795548;margin-bottom:16px}
+.breadcrumb a{color:var(--amber);text-decoration:none;font-weight:700}
+.breadcrumb a:hover{text-decoration:underline}
+.page-header h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);color:var(--brown);margin-bottom:8px}
+.page-header p{color:#795548;font-size:.95rem}
+ 
+/* ── RATING SUMMARY ── */
+.rating-summary{
+  max-width:700px;margin:0 auto 48px;
+  background:#fff;border-radius:24px;border:2px solid var(--blush);
+  padding:28px 32px;display:flex;align-items:center;gap:40px;
+  box-shadow:var(--shadow);
+}
+.rating-big{text-align:center;flex-shrink:0}
+.rating-num{font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--amber);font-weight:700;line-height:1}
+.rating-stars{color:var(--gold);font-size:1.3rem;margin:6px 0}
+.rating-count{font-size:.78rem;color:#795548;font-weight:700}
+.rating-bars{flex:1}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.bar-label{font-size:.78rem;font-weight:900;color:var(--brown);width:18px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:8px;background:var(--blush);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:var(--gold);border-radius:99px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.bar-count{font-size:.73rem;color:#795548;font-weight:700;width:20px;flex-shrink:0}
+ 
+/* ── FILTER TABS ── */
+.filter-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.tab{background:var(--cream);border:2px solid var(--blush);border-radius:50px;padding:7px 18px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.82rem;cursor:pointer;transition:all .2s;color:var(--brown)}
+.tab:hover,.tab.active{background:var(--amber);color:#fff;border-color:var(--amber)}
+ 
+/* ── REVIEW GRID ── */
+#ulasan{padding:60px 40px;position:relative;z-index:2;background:rgba(255,255,255,.9)}
+.review-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.review-card{background:var(--cream);border:2px solid var(--blush);border-radius:18px;padding:22px;transition:transform .2s,box-shadow .2s}
+.review-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.review-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.review-avatar{width:44px;height:44px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.review-name{font-weight:900;font-size:.93rem;color:var(--brown)}
+.review-date{font-size:.73rem;color:#8D6E63}
+.stars{color:var(--gold);font-size:.9rem;margin-bottom:6px}
+.review-text{font-size:.88rem;color:#5D4037;line-height:1.65}
+.review-badge{display:inline-block;margin-top:8px;background:var(--blush);border-radius:50px;padding:3px 10px;font-size:.68rem;font-weight:900;color:var(--brown)}
+ 
+/* ── ADD REVIEW ── */
+.add-review-wrap{max-width:640px;margin:52px auto 0;background:var(--cream);border:2.5px solid var(--blush);border-radius:24px;padding:32px}
+.add-review-wrap h4{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown);margin-bottom:6px}
+.add-review-wrap .sub{font-size:.82rem;color:#795548;margin-bottom:20px}
+.star-select{display:flex;gap:8px;margin-bottom:16px}
+.star-pick{font-size:2rem;cursor:pointer;color:#ddd;transition:color .15s transform .1s;line-height:1}
+.star-pick.active,.star-pick:hover{color:var(--gold);transform:scale(1.15)}
+.review-form-inputs{display:flex;flex-direction:column;gap:10px}
+.review-form-inputs input,.review-form-inputs select,.review-form-inputs textarea{border:2px solid var(--blush);border-radius:12px;padding:11px 16px;font-family:'Nunito',sans-serif;font-size:.9rem;color:var(--brown);background:#fff;outline:none;resize:none;transition:border .2s;appearance:none;}
+.review-form-inputs input:focus,.review-form-inputs select:focus,.review-form-inputs textarea:focus{border-color:var(--yellow)}
+.btn-review{background:var(--amber);color:#fff;border:none;border-radius:12px;padding:13px 32px;font-family:'Nunito',sans-serif;font-weight:900;font-size:.95rem;cursor:pointer;transition:background .2s;align-self:flex-start;box-shadow:0 4px 14px rgba(249,168,37,.35)}
+.btn-review:hover{background:var(--brown)}
+.no-reviews{text-align:center;padding:48px;color:#795548;font-size:.95rem}
+.no-reviews span{font-size:2.5rem;display:block;margin-bottom:12px}
+ 
+/* ── CTA BAND ── */
+.cta-band{position:relative;z-index:2;background:linear-gradient(135deg,var(--amber),var(--gold));padding:48px 40px;text-align:center}
+.cta-band h3{font-family:'Playfair Display',serif;font-size:1.8rem;color:#fff;margin-bottom:10px}
+.cta-band p{color:rgba(255,255,255,.88);margin-bottom:24px;font-size:.95rem}
+.btn-cta{background:#fff;color:var(--amber);border:none;padding:14px 32px;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:900;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.btn-cta:hover{background:var(--brown);color:#fff;transform:translateY(-2px)}
+ 
+/* ── FOOTER ── */
+footer{background:#4E342E;color:rgba(255,253,231,.85);text-align:center;padding:36px 20px;position:relative;z-index:2}
+.foot-logo{font-family:'Pacifico',cursive;font-size:1.4rem;color:var(--yellow);margin-bottom:8px}
+.foot-addr{display:inline-flex;align-items:center;gap:6px;background:rgba(255,214,0,.18);border-radius:10px;padding:6px 16px;font-size:.82rem;font-weight:800;color:var(--yellow);margin:10px auto}
+.foot-links{margin-top:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.foot-links a{color:var(--yellow);font-size:.8rem;text-decoration:none;opacity:.65}
+.foot-links a:hover{opacity:1}
+ 
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--brown);color:#fff;padding:12px 28px;border-radius:50px;font-weight:900;font-size:.9rem;z-index:9999;transition:transform .3s;pointer-events:none;border:2px solid var(--yellow)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+ 
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+ 
+@media(max-width:800px){
+  nav{padding:0 14px}
+  .nav-links a{padding:6px 9px;font-size:.76rem}
+  #ulasan{padding:40px 18px}
+  .rating-summary{flex-direction:column;gap:20px;text-align:center}
+  .cta-band{padding:40px 20px}
+}
+</style>
+</head>
+<body>
+ 
+<div class="pooh-bg" id="poohBg"></div>
+<div class="flower-bg" id="flowerBg"></div>
+ 
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="index.html">hairuesse hair 🎀</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Beranda</a></li>
+    <li><a href="produk.html" class="nav-produk">🎀 Produk</a></li>
+    <li><a href="index.html#tentang">Tentang</a></li>
+    <li><a href="ulasan.html" class="active">Ulasan</a></li>
+    <li><a href="produk.html#pesan">Pesan</a></li>
+  </ul>
+</nav>
+ 
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="breadcrumb"><a href="index.html">Beranda</a> › Ulasan</div>
+  <h1>💬 Ulasan Pelanggan</h1>
+  <p>Apa kata mereka tentang hairuesse hair? Baca & tulis ulasanmu!</p>
+</div>
+ 
+<!-- ULASAN SECTION -->
+<section id="ulasan">
+ 
+  <!-- RATING SUMMARY -->
+  <div class="rating-summary reveal" id="ratingSummary">
+    <div class="rating-big">
+      <div class="rating-num" id="avgRating">4.9</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count" id="totalCount">0 ulasan</div>
+    </div>
+    <div class="rating-bars" id="ratingBars"></div>
+  </div>
+ 
+  <!-- FILTER TABS -->
+  <div class="filter-tabs reveal">
+    <button class="tab active" onclick="filterReviews(0,this)">Semua ⭐</button>
+    <button class="tab" onclick="filterReviews(5,this)">5 ★</button>
+    <button class="tab" onclick="filterReviews(4,this)">4 ★</button>
+    <button class="tab" onclick="filterReviews(3,this)">3 ★</button>
+    <button class="tab" onclick="filterReviews(2,this)">2 ★</button>
+    <button class="tab" onclick="filterReviews(1,this)">1 ★</button>
+  </div>
+ 
+  <!-- REVIEW CARDS -->
+  <div class="review-grid" id="reviewGrid"></div>
+ 
+  <!-- ADD REVIEW FORM -->
+  <div class="add-review-wrap reveal">
+    <h4>Tulis Ulasanmu 📝</h4>
+    <p class="sub">Bagikan pengalamanmu dan bantu pelanggan lain memilih produk terbaik!</p>
+    <div class="star-select" id="starSelect">
+      <span class="star-pick" onclick="setRating(1)">★</span>
+      <span class="star-pick" onclick="setRating(2)">★</span>
+      <span class="star-pick" onclick="setRating(3)">★</span>
+      <span class="star-pick" onclick="setRating(4)">★</span>
+      <span class="star-pick" onclick="setRating(5)">★</span>
+    </div>
+    <div class="review-form-inputs">
+      <input type="text" id="reviewName" placeholder="Nama kamu" maxlength="40">
+      <select id="reviewProduk">
+        <option value="">Produk yang dibeli (opsional)</option>
+        <option>Bandana Rajut</option>
+        <option>Jepit Rambut</option>
+        <option>Scrunchie</option>
+        <option>Topi Kece</option>
+        <option>Pita Kuning</option>
+        <option>Jedai Kuning</option>
+        <option>Bando Masker</option>
+        <option>Bunny Head</option>
+        <option>Mahkota</option>
+        <option>Tusuk Konde</option>
+        <option>Hiasan Belakang Rambut</option>
+        <option>Hiasan Kepala India</option>
+      </select>
+      <textarea id="reviewText" placeholder="Tulis pengalamanmu di sini... (maks. 200 karakter)" rows="3" maxlength="200"></textarea>
+      <button class="btn-review" onclick="submitReview()">Kirim Ulasan 💌</button>
+    </div>
+  </div>
+ 
+</section>
+ 
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h3>Sudah siap belanja? 🛍️</h3>
+  <p>Temukan semua koleksi aksesoris rambut cute kami dan dapatkan yang terbaik!</p>
+  <a class="btn-cta" href="produk.html">Lihat Semua Produk →</a>
+</div>
+ 
+<div class="toast" id="toast"></div>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">hairuesse hair 🎀</div>
+  <p>Aksesoris rambut cute & berkualitas untuk kamu 💛</p>
+  <div class="foot-addr">📍 Jl. Ramacyahna, Palembang</div>
+  <div class="foot-links">
+    <a href="index.html">Beranda</a>
+    <a href="produk.html">Produk</a>
+    <a href="index.html#tentang">Tentang</a>
+    <a href="ulasan.html">Ulasan</a>
+    <a href="produk.html#pesan">Pesan</a>
+  </div>
+  <p style="margin-top:16px;font-size:.74rem;opacity:.45">© 2026 hairuesse hair · All rights reserved 🌸</p>
+</footer>
+ 
+<script>
+/* ── DATA ULASAN ── */
+let reviews=[
+  {name:'Aulia R.',emoji:'👧',stars:5,produk:'Scrunchie',text:'Scrunchie-nya lucu banget, bahan halus dan nggak bikin rambut rusak! Recommended banget 💛',date:'5 hari lalu'},
+  {name:'Maya S.',emoji:'🌸',stars:5,produk:'Bandana Rajut',text:'Bandana rajutnya sesuai foto, packaging cute, datang cepat! Pasti beli lagi~',date:'1 minggu lalu'},
+  {name:'Dinda P.',emoji:'✨',stars:4,produk:'Jepit Rambut',text:'Jepit rambutnya bagus dan kuat. Kualitas bagus untuk harganya!',date:'2 minggu lalu'},
+  {name:'Siti N.',emoji:'🌺',stars:5,produk:'Mahkota',text:'Mahkotanya cantik banget, dipakai untuk wisuda dan semua pada nanya beli dimana! 👑',date:'3 minggu lalu'},
+  {name:'Rara D.',emoji:'🎀',stars:5,produk:'Bunny Head',text:'Bunny head-nya gemesin banget, anak-anak juga suka! Bahan nyaman dipakai seharian.',date:'1 bulan lalu'},
+  {name:'Intan F.',emoji:'💛',stars:4,produk:'Bando Masker',text:'Praktis banget buat sehari-hari, multifungsi dan nyaman. Recommended!',date:'1 bulan lalu'},
+];
+let activeFilter=0;
+let userRating=5;
+ 
+/* ── RATING SUMMARY ── */
+function updateSummary(){
+  const avg=(reviews.reduce((s,r)=>s+r.stars,0)/reviews.length).toFixed(1);
+  document.getElementById('avgRating').textContent=avg;
+  document.getElementById('totalCount').textContent=reviews.length+' ulasan';
+  const bars=document.getElementById('ratingBars');
+  bars.innerHTML='';
+  for(let s=5;s>=1;s--){
+    const count=reviews.filter(r=>r.stars===s).length;
+    const pct=reviews.length?Math.round(count/reviews.length*100):0;
+    bars.innerHTML+=`
+      <div class="bar-row">
+        <span class="bar-label">${s}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <span class="bar-count">${count}</span>
+      </div>`;
+  }
+}
+ 
+/* ── RENDER REVIEWS ── */
+function renderReviews(){
+  const filtered=activeFilter===0?reviews:reviews.filter(r=>r.stars===activeFilter);
+  const grid=document.getElementById('reviewGrid');
+  if(!filtered.length){
+    grid.innerHTML=`<div class="no-reviews" style="grid-column:1/-1"><span>💬</span>Belum ada ulasan untuk filter ini.</div>`;
+    return;
+  }
+  grid.innerHTML=filtered.map(r=>`
+    <div class="review-card reveal">
+      <div class="review-header">
+        <div class="review-avatar">${r.emoji}</div>
+        <div>
+          <div class="review-name">${r.name}</div>
+          <div class="review-date">${r.date}</div>
+        </div>
+      </div>
+      <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="review-text">${r.text}</div>
+      ${r.produk?`<span class="review-badge">🎀 ${r.produk}</span>`:''}
+    </div>`).join('');
+  setupReveal();
+}
+ 
+function filterReviews(star,btn){
+  activeFilter=star;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderReviews();
+}
+ 
+/* ── STAR RATING ── */
+function setRating(v){
+  userRating=v;
+  document.querySelectorAll('.star-pick').forEach((el,i)=>el.classList.toggle('active',i<v));
+}
+ 
+/* ── SUBMIT REVIEW ── */
+function submitReview(){
+  const name=document.getElementById('reviewName').value.trim();
+  const text=document.getElementById('reviewText').value.trim();
+  const produk=document.getElementById('reviewProduk').value;
+  if(!name||!text){showToast('Isi nama dan ulasan dulu ya! 🌸');return;}
+  reviews.unshift({name,emoji:'💌',stars:userRating,produk,text,date:'Baru saja'});
+  document.getElementById('reviewName').value='';
+  document.getElementById('reviewText').value='';
+  document.getElementById('reviewProduk').value='';
+  setRating(5);
+  updateSummary();
+  renderReviews();
+  showToast('Ulasan terkirim! Makasih ya 💛');
+}
+ 
+/* ── TOAST ── */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2700);
+}
+ 
+/* ── POOH BACKGROUND ── */
+function buildPooh(){
+  const bg=document.getElementById('poohBg');
+  const faces=['🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝'];
+  faces.forEach(f=>{const d=document.createElement('div');d.className='pooh-cell';d.textContent=f;bg.appendChild(d);});
+}
+ 
+/* ── FLOWERS ── */
+function spawnFlowers(){
+  const bg=document.getElementById('flowerBg');
+  const em=['🌼','🌸','🌻'];
+  for(let i=0;i<12;i++){
+    const s=document.createElement('span');
+    s.textContent=em[Math.floor(Math.random()*em.length)];
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(14+Math.random()*12)+'s';
+    s.style.animationDelay=(Math.random()*14)+'s';
+    s.style.fontSize=(.9+Math.random()*.9)+'rem';
+    bg.appendChild(s);
+  }
+}
+ 
+/* ── REVEAL ── */
+function setupReveal(){
+  const obs=new IntersectionObserver(ents=>{
+    ents.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+ 
+/* ── INIT ── */
+buildPooh();
+spawnFlowers();
+updateSummary();
+renderReviews();
+setRating(5);
+setupReveal();
+</script>
+</body>
+</html>

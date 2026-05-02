@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hairuesse hair 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFFDE7;--blush:#FFF9C4;--yellow:#FFD600;
+  --amber:#F9A825;--gold:#FF8F00;--brown:#5D4037;
+  --warm:#FFF8E1;--shadow:0 8px 32px rgba(249,168,37,.18);--r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+ 
+body{font-family:'Nunito',sans-serif;color:var(--brown);overflow-x:hidden;background:#FFFDE7}
+.pooh-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);
+}
+.pooh-bg::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,253,231,.80);z-index:1;
+}
+.pooh-cell{
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(2.4rem,3.5vw,3.6rem);
+  opacity:.28;filter:sepia(.25) saturate(1.4);
+  animation:poohBob 6s ease-in-out infinite;
+}
+.pooh-cell:nth-child(2n){animation-delay:1.8s}
+.pooh-cell:nth-child(3n){animation-delay:3.5s}
+.pooh-cell:nth-child(5n){animation-delay:.8s}
+@keyframes poohBob{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-16px) rotate(4deg)}
+}
+ 
+.flower-bg{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flower-bg span{
+  position:absolute;font-size:1.1rem;opacity:.2;
+  animation:floatF linear infinite;
+}
+@keyframes floatF{
+  0%{transform:translateY(110vh) rotate(0);opacity:0}
+  10%{opacity:.2}90%{opacity:.2}
+  100%{transform:translateY(-10vh) rotate(360deg);opacity:0}
+}
+ 
+/* ── NAVBAR ── */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(255,253,231,.94);backdrop-filter:blur(18px);
+  border-bottom:2.5px solid var(--blush);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:68px;
+  box-shadow:0 2px 20px rgba(249,168,37,.13);
+}
+.nav-logo{
+  font-family:'Pacifico',cursive;font-size:1.5rem;
+  color:var(--amber);letter-spacing:1px;
+  text-shadow:1px 2px 0 rgba(255,214,0,.45);
+  text-decoration:none;
+}
+.nav-links{list-style:none;display:flex;gap:4px;align-items:center}
+.nav-links a{
+  text-decoration:none;color:var(--brown);font-weight:700;
+  font-size:.84rem;padding:7px 13px;border-radius:50px;transition:all .2s;
+}
+.nav-links a:hover,.nav-links a.active{background:var(--blush);color:var(--gold)}
+.nav-links a.nav-produk{
+  background:var(--amber);color:#fff;
+  box-shadow:0 3px 12px rgba(249,168,37,.35);
+}
+.nav-links a.nav-produk:hover{background:var(--brown)}
+ 
+/* ── HERO ── */
+#home{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:110px 20px 70px;position:relative;z-index:2;
+}
+.hero-eyebrow{
+  font-size:.76rem;font-weight:900;letter-spacing:3.5px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:18px;padding:7px 22px;
+  border:2px solid var(--yellow);border-radius:50px;
+  display:inline-block;background:rgba(255,214,0,.12);
+}
+#home h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);color:var(--brown);line-height:1.2;margin-bottom:18px;
+}
+#home h2 em{font-style:italic;color:var(--amber)}
+#home>p{font-size:1.05rem;color:#795548;max-width:480px;line-height:1.75;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-primary{
+  background:var(--amber);color:#fff;border:none;padding:14px 32px;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:1rem;cursor:pointer;
+  transition:all .2s;box-shadow:0 6px 22px rgba(249,168,37,.45);
+  text-decoration:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--brown);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;color:var(--amber);border:2.5px solid var(--yellow);
+  padding:13px 28px;border-radius:50px;font-family:'Nunito',sans-serif;
+  font-weight:900;font-size:1rem;cursor:pointer;transition:all .2s;
+  text-decoration:none;display:inline-block;
+}
+.btn-outline:hover{background:var(--blush)}
+.hero-stats{display:flex;gap:40px;margin-top:48px;flex-wrap:wrap;justify-content:center}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;color:var(--amber);font-weight:700}
+.stat-label{font-size:.78rem;color:#795548;font-weight:700;margin-top:2px}
+ 
+/* ── SECTIONS ── */
+section{padding:80px 40px;position:relative;z-index:2}
+.section-tag{font-size:.72rem;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:10px}
+ 
+/* ── TENTANG ── */
+#tentang{background:rgba(255,249,196,.6)}
+.tentang-grid{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.tentang-text h3{font-family:'Playfair Display',serif;font-size:2rem;color:var(--brown);margin-bottom:16px}
+.tentang-text p{color:#5D4037;line-height:1.8;margin-bottom:12px;font-size:.97rem}
+.toko-address{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--yellow);color:var(--brown);
+  border-radius:14px;padding:10px 18px;font-weight:900;font-size:.88rem;margin-top:8px;
+  box-shadow:0 4px 14px rgba(255,214,0,.4);
+}
+.tentang-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tentang-card{background:#fff;border-radius:16px;padding:20px 16px;text-align:center;box-shadow:0 4px 20px rgba(249,168,37,.12);border:2px solid var(--blush);transition:transform .2s}
+.tentang-card:hover{transform:translateY(-4px)}
+.tentang-card .icon{font-size:1.9rem;margin-bottom:8px}
+.tentang-card h4{font-weight:900;font-size:.9rem;color:var(--brown);margin-bottom:4px}
+.tentang-card p{font-size:.78rem;color:#795548;line-height:1.5}
+ 
+/* ── FOOTER ── */
+footer{background:#4E342E;color:rgba(255,253,231,.85);text-align:center;padding:36px 20px;position:relative;z-index:2}
+.foot-logo{font-family:'Pacifico',cursive;font-size:1.4rem;color:var(--yellow);margin-bottom:8px}
+.foot-addr{display:inline-flex;align-items:center;gap:6px;background:rgba(255,214,0,.18);border-radius:10px;padding:6px 16px;font-size:.82rem;font-weight:800;color:var(--yellow);margin:10px auto}
+.foot-links{margin-top:10px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.foot-links a{color:var(--yellow);font-size:.8rem;text-decoration:none;opacity:.65}
+.foot-links a:hover{opacity:1}
+ 
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--brown);color:#fff;padding:12px 28px;border-radius:50px;font-weight:900;font-size:.9rem;z-index:9999;transition:transform .3s;pointer-events:none;border:2px solid var(--yellow)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+ 
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+ 
+@media(max-width:800px){
+  nav{padding:0 14px}
+  .nav-links a{padding:6px 9px;font-size:.76rem}
+  section{padding:60px 18px}
+  .tentang-grid{grid-template-columns:1fr;gap:24px}
+  .promo-banner{flex-direction:column;gap:20px;margin:0 18px;text-align:center}
+  .promo-text p{max-width:100%}
+}
+</style>
+</head>
+<body>
+ 
+<div class="pooh-bg" id="poohBg"></div>
+<div class="flower-bg" id="flowerBg"></div>
+ 
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="index.html">hairuesse hair 🎀</a>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Beranda</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="produk.html" class="nav-produk">Produk</a></li>
+    <li><a href="ulasan.html">Ulasan</a></li>
+    <li><a href="produk.html#pesan">Pesan</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<section id="home">
+  <div class="hero-eyebrow">✨ Aksesoris Rambut Premium</div>
+  <h2>Cantik itu dimulai<br>dari <em>ujung rambut</em> </h2>
+  <p>Koleksi aksesoris rambut yang cute, berkualitas tinggi, dan bikin kamu makin bersinar setiap hari!</p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="produk.html">Lihat Produk </a>
+    <a class="btn-outline" href="#tentang">Tentang Kami</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Pelanggan Puas</div></div>
+    <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Rating Rata-rata</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Produk Koleksi</div></div>
+  </div>
+</section>
+ 
+<!-- TENTANG KAMI -->
+<section id="tentang">
+  <div class="tentang-grid">
+    <div class="tentang-text reveal">
+      <span class="section-tag">💛 Cerita Kami</span>
+      <h3>Kenapa hairuesse hair?</h3>
+      <p>hairuesse hair lahir dari kecintaan mendalam terhadap dunia fashion dan aksesoris. Kami percaya bahwa setiap detail kecil — termasuk aksesoris rambutmu — mampu mengubah penampilan dan meningkatkan kepercayaan diri.</p>
+      <p>Setiap produk dipilih dengan teliti: bahan berkualitas, desain menggemaskan, dan harga bersahabat. Karena kamu layak tampil cantik setiap hari! 🌸</p>
+      <div class="toko-address">📍 Jl. Ramacyahna, Palembang</div>
+    </div>
+    <div class="tentang-cards reveal">
+      <div class="tentang-card"><div class="icon">🌸</div><h4>High Quality</h4><p>Bahan premium dipilih dengan teliti</p></div>
+      <div class="tentang-card"><div class="icon">🚀</div><h4>Pengiriman Cepat</h4><p>Order hari ini, kirim besok</p></div>
+      <div class="tentang-card"><div class="icon">💛</div><h4>Desain Cute</h4><p>Koleksi terkurasi untuk semua gaya</p></div>
+      <div class="tentang-card"><div class="icon">🔄</div><h4>Mudah Retur</h4><p>Tidak puas? Kami siap bantu!</p></div>
+    </div>
+  </div>
+</section>
+ 
+<div class="toast" id="toast"></div>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">hairuesse hair 🎀</div>
+  <p>Aksesoris rambut cute & berkualitas untuk kamu 💛</p>
+  <div class="foot-addr">📍 Jl. Ramacyahna, Palembang</div>
+  <div class="foot-links">
+    <a href="#home">Beranda</a>
+    <a href="produk.html">Produk</a>
+    <a href="ulasan.html">Ulasan</a>
+    <a href="produk.html#pesan">Pesan</a>
+    <a href="#tentang">Tentang</a>
+  </div>
+  <p style="margin-top:16px;font-size:.74rem;opacity:.45">© 2026 hairuesse hair · All rights reserved 🌸</p>
+</footer>
+ 
+<script>
+/* ── TOAST ── */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2700);
+}
+ 
+/* ── POOH BACKGROUND ── */
+function buildPooh(){
+  const bg=document.getElementById('poohBg');
+  const faces=['🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝','🌼','🐝'];
+  faces.forEach(f=>{
+    const d=document.createElement('div');d.className='pooh-cell';d.textContent=f;bg.appendChild(d);
+  });
+}
+ 
+/* ── FLOWERS ── */
+function spawnFlowers(){
+  const bg=document.getElementById('flowerBg');
+  const em=['🌼','🌸','🌻'];
+  for(let i=0;i<12;i++){
+    const s=document.createElement('span');
+    s.textContent=em[Math.floor(Math.random()*em.length)];
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(14+Math.random()*12)+'s';
+    s.style.animationDelay=(Math.random()*14)+'s';
+    s.style.fontSize=(.9+Math.random()*.9)+'rem';
+    bg.appendChild(s);
+  }
+}
+ 
+/* ── REVEAL ── */
+function setupReveal(){
+  const obs=new IntersectionObserver(ents=>{
+    ents.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+ 
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>{
+  const secs=document.querySelectorAll('section[id]');
+  const links=document.querySelectorAll('.nav-links a');
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-90)cur=s.id;});
+  links.forEach(a=>{
+    if(!a.href.includes('produk.html'))
+      a.classList.toggle('active',a.getAttribute('href')==='#'+cur);
+  });
+});
+ 
+/* ── INIT ── */
+buildPooh();
+spawnFlowers();
+setupReveal();
+</script>
+</body>
+</html>

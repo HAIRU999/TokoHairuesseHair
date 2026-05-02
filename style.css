@@ -1,0 +1,244 @@
+body {
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    background-color: #fff8cc;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffd84d;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+}
+/* NAVBAR BIAR DI ATAS */
+.navbar {
+    position: relative;
+    z-index: 10;
+    background-color: #fff8cc; /* biar nutup background */
+}
+
+/* BACKGROUND POOH */
+body::before {
+    content: "";
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 80px);
+
+    background-image: url("winnie.jpg");
+    background-repeat: repeat;
+    background-size: 150px;
+
+    opacity: 0.1;
+    z-index: 0;
+
+    pointer-events: none; /* 🔥 INI YANG PALING PENTING */
+}
+
+nav h1 {
+    font-family: 'Pacifico', cursive;
+    color: white;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* HOME */
+/* HOME */
+.home {
+    text-align: center;
+    padding: 200px;
+    margin-top: 80px; /* ⬅️ jarak dari navbar */
+}
+
+/* KHUSUS BAGIAN HOME */
+.home h2 {
+    font-family: 'Nunito', sans-serif;
+}
+
+.home p {
+    font-family: 'Nunito', sans-serif;
+}
+
+.home button {
+    background: #ffd84d;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    
+    font-family: 'Baloo 2', cursive; /* FONT CUTE */
+    font-size: 16px;
+    
+    transition: 0.3s;
+}
+.home button:hover {
+    transform: scale(1.1);
+    background: #ffc300;
+}
+
+/* PRODUK */
+.produk {
+    padding: 200px;
+    text-align: center;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    width: 150px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100px;
+    height: 100px;
+}
+
+/* PEMESANAN */
+.pesan {
+    padding: 200px;
+    text-align: center;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 250px;
+    margin: auto;
+}
+
+form input, form select {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    background: #ffd84d;
+    border: none;
+    padding: 12px;
+    border-radius: 30px;
+    cursor: pointer;
+
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+
+    transition: 0.3s;
+}
+form button:hover {
+    transform: scale(1.1);
+    background: #ffc300;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #ffd84d;
+    color: white;
+}
+
+/* WINNIE THE POOH DI SUDUT */
+.pooh {
+    position: fixed;
+    width: 80px; /* bisa kamu ubah */
+    opacity: 0.7; /* biar transparan estetik */
+    z-index: 0;
+}
+
+/* POSISI */
+.pooh-tl {
+    top: 10px;
+    left: 10px;
+}
+
+.pooh-tr {
+    top: 10px;
+    right: 10px;
+}
+
+.pooh-bl {
+    bottom: 10px;
+    left: 10px;
+}
+
+.pooh-br {
+    bottom: 10px;
+    right: 10px;
+}
+
+/* BUNGA HUJAN */
+.bunga {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    opacity: 0.8;
+    animation: jatuh linear infinite;
+    z-index: 1; /* ⬅️ PENTING BIAR KELIATAN */
+}
+
+/* POSISI */
+.bunga:nth-child(1) { left: 10%; animation-duration: 8s; }
+.bunga:nth-child(2) { left: 30%; animation-duration: 10s; }
+.bunga:nth-child(3) { left: 50%; animation-duration: 7s; }
+.bunga:nth-child(4) { left: 70%; animation-duration: 9s; }
+.bunga:nth-child(5) { left: 85%; animation-duration: 11s; }
+.bunga:nth-child(6) { left: 95%; animation-duration: 8s; }
+
+/* ANIMASI */
+@keyframes jatuh {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffd84d;
+    padding: 15px 30px;
+
+    position: fixed;  /* ⬅️ GANTI INI */
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    z-index: 999; /* ⬅️ BIAR PALING ATAS */
+}
